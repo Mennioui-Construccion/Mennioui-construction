@@ -214,7 +214,7 @@ main > .work-strip:not(.hero) { padding-block: clamp(1.1rem, 3vw, 2rem); }
 }
 
 @media (max-width: 600px) {
-  #servicios > div > div { gap: .55rem; }
+  #servicios > div > div { gap: .85rem; }
   #servicios > div > div > div { display: grid; grid-template-columns: minmax(70px, 25%) minmax(0, 1fr); }
   #servicios img { height: 100%; min-height: 5.5rem; }
   #servicios img + div { padding: .6rem .7rem; }
@@ -237,3 +237,6 @@ main > .work-strip:not(.hero) { padding-block: clamp(1.1rem, 3vw, 2rem); }
 .quote-status { margin: 0; font-size: .875rem; font-weight: 650; }
 .quote-status:empty { display: none; }
 .quote-form button:disabled { opacity: .75; cursor: wait; }
+
+main > #servicios:not(.hero) { padding-bottom: clamp(2.2rem, 5vw, 4.25rem); }
+main > #obras:not(.hero) { padding-top: clamp(2.2rem, 5vw, 4.25rem); }
