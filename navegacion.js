@@ -63,46 +63,23 @@ quoteForm.addEventListener('submit', (event) => {
     encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
 });
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const heroVideo = document.querySelector('.hero-media video');
-const heroTools = document.querySelector('.hero-video-tools');
-const heroToggle = heroTools.querySelector('button');
-
-function pauseHeroVideo() {
-  heroVideo.classList.remove('is-playing');
-  heroToggle.textContent = 'Reproducir vídeo';
-}
-
-async function playHeroVideo() {
-  if (!heroVideo.getAttribute('src')) heroVideo.src = heroVideo.dataset.src;
-  try {
-    await heroVideo.play();
-  } catch {
-    pauseHeroVideo();
-  }
-}
 
 heroVideo.addEventListener('playing', () => {
   heroVideo.classList.add('is-playing');
-  heroToggle.textContent = 'Pausar vídeo';
-});
-heroVideo.addEventListener('pause', pauseHeroVideo);
-heroVideo.addEventListener('error', pauseHeroVideo);
-heroToggle.addEventListener('click', () => {
-  if (heroVideo.paused) playHeroVideo();
-  else heroVideo.pause();
-});
+  setTimeout(() => heroVideo.pause(), 4800);
+}, { once: true });
+heroVideo.addEventListener('error', () => heroVideo.classList.remove('is-playing'));
 
-heroTools.hidden = false;
-const autoVideo = window.matchMedia('(min-width: 781px) and (prefers-reduced-motion: no-preference)');
-if (autoVideo.matches && !navigator.connection?.saveData) playHeroVideo();
-autoVideo.addEventListener('change', (event) => {
-  if (!event.matches) heroVideo.pause();
-});
+if (!reducedMotion.matches && !navigator.connection?.saveData) {
+  heroVideo.src = heroVideo.dataset.src;
+  heroVideo.play().catch(() => {});
+}
 
 const shortClips = document.querySelector('.short-clips');
 const clips = [...shortClips.querySelectorAll('video')];
 const clipsToggle = shortClips.querySelector('button');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let clipsEnabled = !reducedMotion.matches;
 
 function syncClipsToggle() {

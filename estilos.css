@@ -50,9 +50,9 @@ p { max-width: 57ch; }
 .button-outline:hover { background: #ffffff16; }
 main > section:not(.hero) { padding-block: clamp(1.85rem, 4vw, 3.5rem); }
 .about-grid { gap: clamp(.75rem, 2vw, 1.5rem); }
-.about-grid p { margin-block: .65rem 0; }
-.about-grid figure { width: 80%; justify-self: center; }
-.about-grid img { width: 100%; max-height: 288px; object-fit: contain; }
+.about-grid p { margin-block: .65rem 0; text-align: justify; hyphens: auto; }
+.about-grid figure { width: 80%; justify-self: center; padding: .35rem; border: 1px solid var(--sand); border-bottom: 3px solid var(--copper); border-radius: .5rem; background: var(--paper); }
+.about-grid img { width: 100%; max-height: 288px; object-fit: contain; border-radius: .23rem; }
 #servicios, #colaboradores { background: var(--cement); }
 #obras { background: var(--sand); }
 #contacto { background: var(--steel); color: var(--paper); }
@@ -182,8 +182,6 @@ footer { padding-inline: 3.8rem; }
 .hero-media video.is-playing { opacity: 1; }
 .hero-content { position: relative; }
 .hero-content h1 { max-width: 15ch; text-wrap: initial; }
-.hero-video-tools:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .7rem; margin-top: 1.25rem; color: var(--paper); font-size: .8rem; }
-.hero-video-toggle { min-height: 44px; padding: .35rem .65rem; border: 1px solid #fff8; background: #17252ec7; color: inherit; font: inherit; cursor: pointer; }
 .quote-gmail { border-color: var(--copper-dark); background: var(--paper); color: var(--ink); }
 .quote-gmail:hover { background: var(--cement); }
 
