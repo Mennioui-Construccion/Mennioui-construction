@@ -1,6 +1,5 @@
 :root {
   --steel: #25333c;
-  --teal: #37636b;
   --copper: #b66548;
   --copper-dark: #8e4732;
   --sand: #d5c8b5;
@@ -52,8 +51,7 @@ p { max-width: 57ch; }
 main > section:not(.hero) { padding-block: clamp(1.85rem, 4vw, 3.5rem); }
 .about-grid { gap: clamp(.75rem, 2vw, 1.5rem); }
 .about-grid p { margin-block: .65rem 0; text-align: justify; hyphens: auto; }
-.about-grid figure { position: relative; isolation: isolate; max-width: 80%; justify-self: center; margin: 0 .75rem .75rem 0; }
-.about-grid figure::before { content: ""; position: absolute; inset: 18% -.75rem -.75rem 20%; z-index: -1; border-radius: .4rem; background: var(--teal); }
+.about-grid figure { max-width: 80%; justify-self: center; }
 .about-grid img { width: auto; max-height: 288px; border-radius: .35rem; box-shadow: 0 4px 14px #25333c22; }
 #servicios, #colaboradores { background: var(--cement); }
 #obras { background: var(--sand); }
