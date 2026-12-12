@@ -52,8 +52,10 @@ p { max-width: 57ch; }
 .button-outline { border-color: var(--sand); }
 .button-outline:hover { background: #ffffff16; }
 main > section:not(.hero) { padding-block: clamp(1.85rem, 4vw, 3.5rem); }
-.about-grid figure { background: var(--cement); }
-.about-grid img { width: 100%; max-height: 360px; object-fit: cover; }
+.about-grid { gap: clamp(.75rem, 2vw, 1.5rem); }
+.about-grid p { margin-block: .65rem 0; }
+.about-grid figure { width: 80%; justify-self: center; }
+.about-grid img { width: 100%; max-height: 288px; object-fit: contain; }
 #servicios, #colaboradores { background: var(--cement); }
 #obras { background: var(--sand); }
 #videos, #contacto { background: var(--steel); color: var(--paper); }
@@ -144,10 +146,10 @@ footer { padding-inline: 3.8rem; }
 }
 
 .quote-dialog::backdrop { background: #182730b8; }
-.quote-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .8rem clamp(1rem, 4vw, 1.5rem); background: var(--steel); color: var(--paper); }
+.quote-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem clamp(.8rem, 3vw, 1.25rem); background: var(--steel); color: var(--paper); }
 .quote-heading h2 { font-size: clamp(1.4rem, 5vw, 2rem); }
 .quote-close { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 1.65rem; }
-.quote-form { display: grid; gap: .7rem; padding: clamp(1rem, 4vw, 1.5rem); }
+.quote-form { display: grid; gap: .55rem; padding: clamp(.8rem, 3vw, 1.25rem); }
 .quote-form label { font-size: .9rem; font-weight: 650; }
 .quote-form label span { font-weight: 400; }
 .quote-form input, .quote-form textarea {
@@ -168,9 +170,13 @@ footer { padding-inline: 3.8rem; }
 .quote-note { margin: 0; font-size: .8rem; }
 .quote-close, .quote-form button { cursor: pointer; }
 .quote-form button { justify-self: start; font-family: inherit; }
-.quote-email { justify-self: start; font-size: .875rem; font-weight: 650; text-underline-offset: .18em; }
+.quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .85rem; }
+.quote-status { margin: 0; font-size: .85rem; font-weight: 650; }
+.quote-status:empty { display: none; }
+.quote-email { font-size: .875rem; font-weight: 650; text-underline-offset: .18em; }
 
 @media (max-width: 540px) {
+  main > section:not(.hero) { padding-block: 1.45rem; }
   .floating-message { width: 48px; padding: 0; }
   .floating-message span { display: none; }
 }
