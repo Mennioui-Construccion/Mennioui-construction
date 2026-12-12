@@ -98,3 +98,44 @@ if (autoVideo.matches && !navigator.connection?.saveData) playHeroVideo();
 autoVideo.addEventListener('change', (event) => {
   if (!event.matches) heroVideo.pause();
 });
+
+const shortClips = document.querySelector('.short-clips');
+const clips = [...shortClips.querySelectorAll('video')];
+const clipsToggle = shortClips.querySelector('button');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let clipsEnabled = !reducedMotion.matches;
+
+function syncClipsToggle() {
+  const playing = clips.some((clip) => !clip.paused);
+  clipsToggle.setAttribute('aria-label', playing ? 'Pausar vídeos' : 'Reproducir vídeos');
+  clipsToggle.firstElementChild.textContent = playing ? 'Ⅱ' : '▶';
+}
+
+function playClips() {
+  clips.forEach((clip) => {
+    if (!clip.getAttribute('src')) clip.src = clip.dataset.src;
+    clip.play().catch(syncClipsToggle);
+  });
+}
+
+clips.forEach((clip) => {
+  clip.addEventListener('playing', syncClipsToggle);
+  clip.addEventListener('pause', syncClipsToggle);
+});
+
+clipsToggle.hidden = false;
+clipsToggle.addEventListener('click', () => {
+  clipsEnabled = clips.every((clip) => clip.paused);
+  if (clipsEnabled) playClips();
+  else clips.forEach((clip) => clip.pause());
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && clipsEnabled) playClips();
+    else clips.forEach((clip) => clip.pause());
+  }, { threshold: .15 });
+  observer.observe(shortClips);
+} else if (clipsEnabled) {
+  playClips();
+}
