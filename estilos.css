@@ -58,7 +58,7 @@ main > section:not(.hero) { padding-block: clamp(1.85rem, 4vw, 3.5rem); }
 .about-grid img { width: 100%; max-height: 288px; object-fit: contain; }
 #servicios, #colaboradores { background: var(--cement); }
 #obras { background: var(--sand); }
-#videos, #contacto { background: var(--steel); color: var(--paper); }
+#contacto { background: var(--steel); color: var(--paper); }
 #servicios > div > div, #obras > div > div, .partners-list { display: grid; gap: .8rem; margin-top: 1rem; }
 #servicios > div > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #obras > div > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -70,9 +70,6 @@ main > section:not(.hero) { padding-block: clamp(1.85rem, 4vw, 3.5rem); }
 #obras img { aspect-ratio: 3 / 2; }
 figcaption { padding: .5rem .625rem; font-size: .875rem; line-height: 1.35; }
 #antes-despues img { margin-top: 1rem; width: 100%; }
-#videos > div > div { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
-#videos video { min-width: 0; width: min(100%, 360px); background: #19252d; }
-#videos > div > div:first-of-type video { width: min(100%, 760px); }
 .partners-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; margin-bottom: 0; padding: 0; list-style: none; }
 .partners-list li { display: grid; align-items: center; background: var(--paper); border-left: 2px solid var(--copper); padding: .5rem .6rem; font-size: .875rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 address { display: grid; gap: .65rem; font-style: normal; overflow-wrap: anywhere; }
@@ -179,4 +176,15 @@ footer { padding-inline: 3.8rem; }
   main > section:not(.hero) { padding-block: 1.45rem; }
   .floating-message { width: 48px; padding: 0; }
   .floating-message span { display: none; }
+}
+
+main > #videos:not(.hero) { padding-block: .75rem 1rem; }
+#videos { background: var(--cement); }
+.concept-videos { border-top: 1px solid var(--sand); }
+.concept-videos summary { padding-block: .7rem; font-weight: 650; cursor: pointer; }
+.concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.concept-grid video { width: 100%; aspect-ratio: 16 / 9; background: var(--steel); }
+
+@media (max-width: 600px) {
+  .concept-grid { grid-template-columns: 1fr; }
 }
