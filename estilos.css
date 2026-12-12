@@ -96,3 +96,80 @@ footer { text-align: center; padding: .85rem; }
 @media (max-width: 540px) {
   .partners-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  width: fit-content;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.contact-link svg { flex: none; color: var(--sand); }
+.contact-link:hover { color: var(--sand); }
+
+.floating-message {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 48px;
+  padding: .55rem .85rem;
+  border: 1px solid #fff5;
+  border-radius: 999px;
+  background: #19654a;
+  color: #fff;
+  box-shadow: 0 3px 12px #0003;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.floating-message:hover { background: #12523b; }
+footer { padding-inline: 3.8rem; }
+
+.quote-dialog {
+  width: min(100% - 2rem, 30rem);
+  max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--sand);
+  border-top: 4px solid var(--copper);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.quote-dialog::backdrop { background: #182730b8; }
+.quote-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.quote-heading h2 { font-size: clamp(1.4rem, 5vw, 2rem); }
+.quote-close { width: 44px; height: 44px; border: 0; background: transparent; font-size: 1.65rem; }
+.quote-form { display: grid; gap: .7rem; margin-top: .75rem; }
+.quote-form label { font-size: .9rem; font-weight: 650; }
+.quote-form label span { font-weight: 400; }
+.quote-form input, .quote-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: .25rem;
+  padding: .45rem .55rem;
+  border: 1px solid #8a857b;
+  border-radius: 3px;
+  color: inherit;
+  background: white;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.quote-form textarea { resize: vertical; }
+.quote-note { margin: 0; font-size: .8rem; }
+.quote-close, .quote-form button { cursor: pointer; }
+.quote-form button { justify-self: start; font-family: inherit; }
+
+@media (max-width: 540px) {
+  .floating-message { width: 48px; padding: 0; }
+  .floating-message span { display: none; }
+}

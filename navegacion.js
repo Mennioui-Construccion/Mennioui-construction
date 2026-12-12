@@ -25,3 +25,12 @@ document.addEventListener('keydown', (event) => {
   closeMenu();
   menuButton.focus();
 });
+
+const quoteTrigger = document.querySelector('#abrir-presupuesto');
+const quoteDialog = document.querySelector('#presupuesto');
+
+quoteTrigger.addEventListener('click', (event) => {
+  if (typeof quoteDialog.showModal !== 'function') return;
+  event.preventDefault();
+  quoteDialog.showModal();
+});
