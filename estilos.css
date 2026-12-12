@@ -7,6 +7,7 @@
   --cement: #e1e2dc;
   --ink: #25333c;
   --measure: 1160px;
+  --card-inset: clamp(.75rem, 1.2vw, .95rem);
   color: var(--ink);
   background: var(--paper);
   font-family: system-ui, sans-serif;
@@ -32,7 +33,7 @@ nav a { font-weight: 650; text-decoration: none; }
 nav a:not(.button):hover { color: var(--copper-dark); text-decoration: underline; text-underline-offset: .3em; }
 .menu-toggle { display: none; }
 
-.hero { background: var(--steel); color: var(--paper); padding: clamp(2rem, 4.5vw, 4rem) 0; }
+.hero { background: var(--steel); color: var(--paper); padding: clamp(2.2rem, 4.95vw, 4.4rem) 0; }
 .about-grid, .contact-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.25rem, 4vw, 3rem); }
 h1, h2, h3 { margin: 0; line-height: 1.12; letter-spacing: -.035em; }
 h1 { font-size: clamp(2.25rem, 4.7vw, 4.2rem); text-wrap: balance; }
@@ -48,29 +49,31 @@ p { max-width: 57ch; }
 .button-primary:hover { background: #703723; }
 .button-outline { border-color: var(--sand); }
 .button-outline:hover { background: #ffffff16; }
-main > section:not(.hero) { padding-block: clamp(1.85rem, 4vw, 3.5rem); }
+main > section:not(.hero) { padding-block: clamp(2.035rem, 4.4vw, 3.85rem); }
 .about-grid { gap: clamp(.75rem, 2vw, 1.5rem); }
 .about-grid p { margin-block: .65rem 0; text-align: justify; hyphens: auto; }
 .about-grid figure { max-width: 80%; justify-self: center; }
 .about-grid img { width: auto; max-height: 288px; border-radius: .35rem; box-shadow: 0 4px 14px #25333c22; }
-#servicios, #colaboradores { background: var(--cement); }
+#colaboradores { background: var(--cement); }
+#servicios { background: var(--steel); color: var(--paper); }
 #obras { background: var(--sand); }
 #contacto { background: var(--steel); color: var(--paper); }
 .contact-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; width: min(100%, 21rem); }
 .contact-actions .button { justify-content: center; text-align: center; }
-#servicios > div > div, #obras > div > div, .partners-list { display: grid; gap: .8rem; margin-top: 1rem; }
+#servicios > div > div, #obras > div > div, .partners-list { display: grid; gap: .88rem; margin-top: 1.1rem; }
 #servicios > div > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #obras > div > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-#servicios > div > div > div { background: var(--paper); border-top: 4px solid var(--copper); }
+#servicios > div > div > div { display: grid; grid-template-rows: auto 1fr; background: var(--paper); color: var(--ink); border-top: 4px solid var(--copper); }
 #obras img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 #servicios img { width: 100%; height: clamp(5.5rem, 12vw, 8rem); object-fit: cover; }
-#servicios img + div { padding: .7rem .85rem; }
-#servicios p { margin: .35rem 0 0; font-size: .95rem; }
+#servicios img + div { display: flex; flex-direction: column; align-items: flex-start; padding: var(--card-inset); }
+#servicios .service-quote { margin-top: auto; }
+#servicios p { margin: .35rem 0 .35rem; font-size: .95rem; }
 #obras .projects-intro { margin: .45rem 0 0; }
 #obras figure { background: var(--paper); }
 #obras figcaption span { display: block; margin-top: .25rem; font-size: .825rem; }
 #obras img { aspect-ratio: 3 / 2; }
-figcaption { padding: .5rem .625rem; font-size: .875rem; line-height: 1.35; }
+figcaption { padding: var(--card-inset); font-size: .875rem; line-height: 1.35; }
 #antes-despues img { margin-top: 1rem; width: 100%; }
 .partners-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 1rem; margin-bottom: 0; padding: 0; list-style: none; }
 .partners-list li { color: var(--copper-dark); display: grid; align-items: center; border-top: 1px solid #25333c29; padding: .52rem 0; font-size: .875rem; font-weight: 550; line-height: 1.35; overflow-wrap: anywhere; }
@@ -91,7 +94,7 @@ footer { text-align: center; padding: .85rem; }
   nav a { display: block; padding: .45rem .6rem; }
   .menu-toggle[aria-expanded="false"]:not([hidden]) + nav { display: none; }
   .about-grid, .contact-grid, #servicios > div > div { grid-template-columns: 1fr; }
-  #obras > div > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+  #obras > div > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .69rem; }
 }
 
 @media (max-width: 540px) {
@@ -172,7 +175,7 @@ footer { padding-inline: 3.8rem; }
 .quote-form button { justify-self: start; font-family: inherit; }
 
 @media (max-width: 540px) {
-  main > section:not(.hero) { padding-block: 1.45rem; }
+  main > section:not(.hero) { padding-block: 1.6rem; }
   .floating-message { width: 48px; padding: 0; }
   .floating-message span { display: none; }
 }
@@ -191,7 +194,7 @@ footer { padding-inline: 3.8rem; }
   .hero-media::after { background: #17252ed6; }
 }
 
-main > .work-strip:not(.hero) { padding-block: clamp(1.1rem, 3vw, 2rem); }
+main > .work-strip:not(.hero) { padding-block: clamp(1.21rem, 3.3vw, 2.2rem); }
 .work-strip { background: var(--paper); }
 .short-clips {
   display: grid;
@@ -213,10 +216,9 @@ main > .work-strip:not(.hero) { padding-block: clamp(1.1rem, 3vw, 2rem); }
 }
 
 @media (max-width: 600px) {
-  #servicios > div > div { gap: .85rem; }
-  #servicios > div > div > div { display: grid; grid-template-columns: minmax(70px, 25%) minmax(0, 1fr); }
+  #servicios > div > div { gap: .94rem; }
+  #servicios > div > div > div { display: grid; grid-template-columns: minmax(70px, 25%) minmax(0, 1fr); grid-template-rows: auto; }
   #servicios img { height: 100%; min-height: 5.5rem; }
-  #servicios img + div { padding: .6rem .7rem; }
   #servicios h3 { font-size: 1.2rem; }
   #servicios p { font-size: .875rem; line-height: 1.4; }
 }
@@ -237,5 +239,5 @@ main > .work-strip:not(.hero) { padding-block: clamp(1.1rem, 3vw, 2rem); }
 .quote-status:empty { display: none; }
 .quote-form button:disabled { opacity: .75; cursor: wait; }
 
-main > #servicios:not(.hero) { padding-bottom: clamp(2.2rem, 5vw, 4.25rem); }
-main > #obras:not(.hero) { padding-top: clamp(2.2rem, 5vw, 4.25rem); }
+main > #servicios:not(.hero) { padding-bottom: clamp(2.42rem, 5.5vw, 4.675rem); }
+main > #obras:not(.hero) { padding-top: clamp(2.42rem, 5.5vw, 4.675rem); }
