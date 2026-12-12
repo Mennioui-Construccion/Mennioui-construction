@@ -101,6 +101,13 @@ const clipMedia = document.querySelector('.short-clips-media');
 const clips = clipMedia.querySelectorAll('video');
 let clipsVisible = false;
 
+clips.forEach((clip) => {
+  clip.addEventListener('playing', () => clip.classList.add('is-playing'));
+  ['pause', 'error'].forEach((event) => {
+    clip.addEventListener(event, () => clip.classList.remove('is-playing'));
+  });
+});
+
 function syncClips() {
   clips.forEach((clip) => {
     if (!clipsVisible || reducedMotion.matches) {
