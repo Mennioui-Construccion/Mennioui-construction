@@ -174,12 +174,10 @@ footer { padding-inline: 3.8rem; }
 }
 
 .hero { position: relative; isolation: isolate; min-height: clamp(24rem, 49vw, 38rem); display: grid; align-content: center; }
-.hero-media, .hero-media::after, .hero-media img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-media, .hero-media::after, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-media { z-index: -1; }
 .hero-media::after { content: ""; background: linear-gradient(90deg, #17252ef5, #17252eb0 55%, #17252e36); }
-.hero-media img, .hero-media video { object-fit: cover; }
-.hero-media video { opacity: 0; }
-.hero-media video.is-playing { opacity: 1; }
+.hero-media video { object-fit: cover; }
 .hero-content { position: relative; }
 .hero-content h1 { max-width: 15ch; text-wrap: initial; }
 .quote-gmail { border-color: var(--copper-dark); background: var(--paper); color: var(--ink); }
@@ -217,4 +215,9 @@ footer { padding-inline: 3.8rem; }
   #servicios img + div { padding: .6rem .7rem; }
   #servicios h3 { font-size: 1.2rem; }
   #servicios p { font-size: .875rem; line-height: 1.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media { background: center / cover no-repeat url("assets/obra-15.jpg"); }
+  .hero-media video { visibility: hidden; }
 }

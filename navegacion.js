@@ -66,16 +66,14 @@ quoteForm.addEventListener('submit', (event) => {
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const heroVideo = document.querySelector('.hero-media video');
 
-heroVideo.addEventListener('playing', () => {
-  heroVideo.classList.add('is-playing');
-  setTimeout(() => heroVideo.pause(), 4800);
-}, { once: true });
-heroVideo.addEventListener('error', () => heroVideo.classList.remove('is-playing'));
-
-if (!reducedMotion.matches && !navigator.connection?.saveData) {
-  heroVideo.src = heroVideo.dataset.src;
-  heroVideo.play().catch(() => {});
+function syncHeroMotion() {
+  heroVideo.autoplay = !reducedMotion.matches;
+  if (reducedMotion.matches) heroVideo.pause();
+  else heroVideo.play().catch(() => {});
 }
+
+syncHeroMotion();
+reducedMotion.addEventListener('change', syncHeroMotion);
 
 const shortClips = document.querySelector('.short-clips');
 const clips = [...shortClips.querySelectorAll('video')];
