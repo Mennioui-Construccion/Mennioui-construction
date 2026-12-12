@@ -26,24 +26,31 @@ document.addEventListener('keydown', (event) => {
   menuButton.focus();
 });
 
-const quoteTrigger = document.querySelector('#abrir-presupuesto');
 const quoteDialog = document.querySelector('#presupuesto');
+const quoteForm = quoteDialog.querySelector('.quote-form');
+const quoteTitle = quoteDialog.querySelector('h2');
 
-quoteTrigger.addEventListener('click', (event) => {
-  if (typeof quoteDialog.showModal !== 'function') return;
-  event.preventDefault();
-  quoteDialog.showModal();
+document.querySelectorAll('[data-quote]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (typeof quoteDialog.showModal !== 'function') return;
+    event.preventDefault();
+    const service = link.dataset.quote;
+    quoteForm.elements.namedItem('Servicio').value = service;
+    quoteTitle.textContent = service ? 'Presupuesto de ' + service.toLowerCase() : 'Solicitar presupuesto';
+    quoteDialog.showModal();
+  });
 });
 
-const quoteForm = quoteDialog.querySelector('.quote-form');
 const quoteRecipient = document.querySelector('.contact-link[href^="mailto:"]').pathname;
 
 quoteForm.addEventListener('submit', (event) => {
   event.preventDefault();
 
   const fields = new FormData(quoteForm);
-  const subject = 'Solicitud de presupuesto';
+  const service = fields.get('Servicio');
+  const subject = service ? 'Presupuesto de ' + service.toLowerCase() : 'Solicitud de presupuesto';
   const body = [
+    ...(service ? ['Servicio: ' + service] : []),
     'Nombre: ' + fields.get('Nombre'),
     'Empresa: ' + (fields.get('Empresa') || '—'),
     'Correo electrónico: ' + fields.get('email'),

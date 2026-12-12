@@ -6,7 +6,7 @@
   <meta name="description" content="Mennioui Construcción y Reformas. Construcción, reformas y acabados para empresas y particulares en Ferrol.">
   <meta name="theme-color" content="#25333c">
   <title>Mennioui Construcción y Reformas</title>
-  <link rel="stylesheet" href="estilos.css?v=10">
+  <link rel="stylesheet" href="estilos.css?v=11">
 </head>
 <body>
   <a class="skip" href="#inicio">Saltar al contenido</a>
@@ -36,7 +36,7 @@
           <h1 id="titulo">De la estructura a los acabados</h1>
           <p>Ponemos nuestra experiencia en obra al servicio de empresas y particulares. Realizamos trabajos de construcción, rehabilitación, reformas interiores y acabados.</p>
           <div class="actions">
-            <a class="button button-primary" id="abrir-presupuesto" href="#contacto">Solicitar presupuesto</a>
+            <a class="button button-primary" data-quote href="#contacto">Solicitar presupuesto</a>
             <a class="button button-outline" href="#obras">Ver proyectos <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -55,7 +55,8 @@
     <section id="servicios">
 <div>
 <h2>Servicios</h2>
-<div><div><img src="assets/obra-03.jpg" alt="Forjado en ejecución" loading="lazy"><div><h3>Construcción</h3><p>Mano de obra cualificada para integrarse en estructuras, cubiertas y obra gruesa.</p></div></div><div><img loading="lazy" src="assets/obra-04.jpg" alt="Estructura metálica para tabiques"><div><h3>Reformas</h3><p>Equipos para reformas y distribuciones interiores, con montaje de tabiquería de placa de yeso laminado.</p></div></div><div><img loading="lazy" src="assets/obra-05.jpg" alt="Acabado de paredes en placo"><div><h3>Acabados</h3><p>Placas de yeso laminado, pintura y revestimientos con acabado cuidado.</p></div></div></div>
+<p class="services-intro">Trabajamos en obra nueva, renovaciones interiores y acabados.</p>
+<div><div><img src="assets/obra-03.jpg" alt="Forjado en ejecución" loading="lazy"><div><h3>Construcción</h3><p>Mano de obra cualificada para integrarse en estructuras, cubiertas y obra gruesa.</p><a class="service-quote" data-quote="Construcción" href="#contacto" aria-label="Solicitar presupuesto de construcción">Solicitar presupuesto <span aria-hidden="true">→</span></a></div></div><div><img loading="lazy" src="assets/obra-04.jpg" alt="Estructura metálica para tabiques"><div><h3>Reformas</h3><p>Equipos para reformas y distribuciones interiores, con montaje de tabiquería de placa de yeso laminado.</p><a class="service-quote" data-quote="Reformas" href="#contacto" aria-label="Solicitar presupuesto de reformas">Solicitar presupuesto <span aria-hidden="true">→</span></a></div></div><div><img loading="lazy" src="assets/obra-05.jpg" alt="Acabado de paredes en placo"><div><h3>Acabados</h3><p>Placas de yeso laminado, pintura y revestimientos con acabado cuidado.</p><a class="service-quote" data-quote="Acabados" href="#contacto" aria-label="Solicitar presupuesto de acabados">Solicitar presupuesto <span aria-hidden="true">→</span></a></div></div></div>
 </div>
 </section>
     <section id="obras">
@@ -120,6 +121,7 @@
       <form method="dialog"><button class="quote-close" type="submit" aria-label="Cerrar formulario">×</button></form>
     </div>
     <form class="quote-form" method="dialog">
+      <input type="hidden" name="Servicio">
       <label>Nombre <input name="Nombre" autocomplete="name" required maxlength="120" autofocus></label>
       <label>Empresa <span>(opcional)</span><input name="Empresa" autocomplete="organization" maxlength="150"></label>
       <label>Correo electrónico <input type="email" name="email" autocomplete="email" required maxlength="254"></label>
@@ -131,6 +133,6 @@
       </div>
     </form>
   </dialog>
-  <script src="navegacion.js?v=7"></script>
+  <script src="navegacion.js?v=8"></script>
 </body>
 </html>
