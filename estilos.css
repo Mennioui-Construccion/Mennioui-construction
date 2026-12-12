@@ -97,7 +97,7 @@ footer { text-align: center; padding: .85rem; }
   .partners-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.contact-link {
+.contact-link, .contact-address {
   display: flex;
   align-items: center;
   gap: .55rem;
@@ -106,8 +106,10 @@ footer { text-align: center; padding: .85rem; }
   text-decoration: none;
 }
 
-.contact-link svg { flex: none; color: var(--sand); }
+.contact-link svg, .contact-address svg { flex: none; color: var(--sand); }
 .contact-link:hover { color: var(--sand); }
+.contact-address { align-items: flex-start; }
+.contact-address svg { margin-top: .15rem; }
 
 .floating-message {
   position: fixed;
