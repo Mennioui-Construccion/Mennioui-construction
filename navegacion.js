@@ -29,6 +29,8 @@ document.addEventListener('keydown', (event) => {
 const quoteDialog = document.querySelector('#presupuesto');
 const quoteForm = quoteDialog.querySelector('.quote-form');
 const quoteTitle = quoteDialog.querySelector('h2');
+const quoteSubmit = quoteForm.querySelector('button[type="submit"]');
+const quoteStatus = quoteForm.querySelector('.quote-status');
 
 document.querySelectorAll('[data-quote]').forEach((link) => {
   link.addEventListener('click', (event) => {
@@ -37,37 +39,46 @@ document.querySelectorAll('[data-quote]').forEach((link) => {
     const service = link.dataset.quote;
     quoteForm.elements.namedItem('Servicio').value = service;
     quoteTitle.textContent = service ? 'Presupuesto de ' + service.toLowerCase() : 'Solicitar presupuesto';
+    if (!quoteSubmit.disabled) quoteStatus.textContent = "";
     quoteDialog.showModal();
   });
 });
 
-const quoteRecipient = document.querySelector('.contact-link[href^="mailto:"]').pathname;
-
-quoteForm.addEventListener('submit', (event) => {
+quoteForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (quoteSubmit.disabled) return;
 
   const fields = new FormData(quoteForm);
   const service = fields.get('Servicio');
-  const subject = service ? 'Presupuesto de ' + service.toLowerCase() : 'Solicitud de presupuesto';
-  const body = [
-    ...(service ? ['Servicio: ' + service] : []),
-    'Nombre: ' + fields.get('Nombre'),
-    'Empresa: ' + (fields.get('Empresa') || '—'),
-    'Correo electrónico: ' + fields.get('email'),
-    '',
-    'Solicitud:',
-    fields.get('Solicitud'),
-  ].join('\r\n');
+  fields.set('_subject', service ? 'Presupuesto de ' + service.toLowerCase() : 'Solicitud de presupuesto · Mennioui');
+  quoteSubmit.disabled = true;
+  quoteSubmit.textContent = 'Enviando…';
+  quoteStatus.textContent = 'Enviando solicitud…';
 
-  if (event.submitter?.value === 'gmail') {
-    const compose = new URL('https://mail.google.com/mail/');
-    compose.search = new URLSearchParams({ view: 'cm', fs: '1', to: quoteRecipient, su: subject, body });
-    window.location.assign(compose.href);
-    return;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const response = await fetch(quoteForm.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: fields,
+      signal: controller.signal,
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) throw new Error('Submission not confirmed');
+
+    const activeService = quoteForm.elements.namedItem('Servicio').value;
+    quoteForm.reset();
+    quoteForm.elements.namedItem('Servicio').value = activeService;
+    quoteStatus.textContent = 'Solicitud recibida. Nos pondremos en contacto contigo por correo electrónico.';
+  } catch {
+    quoteStatus.textContent = 'No hemos podido confirmar el envío. Puedes volver a intentarlo o contactar por WhatsApp.';
+  } finally {
+    clearTimeout(timeout);
+    quoteSubmit.disabled = false;
+    quoteSubmit.textContent = 'Enviar';
   }
-
-  window.location.assign('mailto:' + quoteRecipient + '?subject=' +
-    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
 });
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -168,10 +168,8 @@ footer { padding-inline: 3.8rem; }
   font-weight: 400;
 }
 .quote-form textarea { resize: vertical; }
-.quote-note { margin: 0; font-size: .8rem; }
 .quote-close, .quote-form button { cursor: pointer; }
 .quote-form button { justify-self: start; font-family: inherit; }
-.quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .85rem; }
 
 @media (max-width: 540px) {
   main > section:not(.hero) { padding-block: 1.45rem; }
@@ -188,8 +186,6 @@ footer { padding-inline: 3.8rem; }
 .hero-media video.is-playing { opacity: 1; }
 .hero-content { position: relative; }
 .hero-content h1 { max-width: 15ch; text-wrap: initial; }
-.quote-gmail { border-color: var(--copper-dark); background: var(--paper); color: var(--ink); }
-.quote-gmail:hover { background: var(--cement); }
 
 @media (max-width: 600px) {
   .hero-media::after { background: #17252ed6; }
@@ -237,3 +233,7 @@ footer { padding-inline: 3.8rem; }
 @media (max-width: 350px) {
   .contact-actions { grid-template-columns: 1fr; }
 }
+
+.quote-status { margin: 0; font-size: .875rem; font-weight: 650; }
+.quote-status:empty { display: none; }
+.quote-form button:disabled { opacity: .75; cursor: wait; }
