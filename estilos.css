@@ -67,7 +67,9 @@ main > section:not(.hero) { padding-block: clamp(1.85rem, 4vw, 3.5rem); }
 #servicios img { width: 100%; height: clamp(5.5rem, 12vw, 8rem); object-fit: cover; }
 #servicios img + div { padding: .7rem .85rem; }
 #servicios p { margin: .35rem 0 0; font-size: .95rem; }
+#obras .projects-intro { margin: .45rem 0 0; }
 #obras figure { background: var(--paper); }
+#obras figcaption span { display: block; margin-top: .25rem; font-size: .825rem; }
 #obras img { aspect-ratio: 3 / 2; }
 figcaption { padding: .5rem .625rem; font-size: .875rem; line-height: 1.35; }
 #antes-despues img { margin-top: 1rem; width: 100%; }
