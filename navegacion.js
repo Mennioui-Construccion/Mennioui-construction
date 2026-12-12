@@ -72,6 +72,10 @@ quoteForm.addEventListener('submit', (event) => {
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const heroVideo = document.querySelector('.hero-media video');
+heroVideo.addEventListener('playing', () => heroVideo.classList.add('is-playing'));
+['pause', 'error'].forEach((event) => {
+  heroVideo.addEventListener(event, () => heroVideo.classList.remove('is-playing'));
+});
 
 function syncHeroMotion() {
   heroVideo.autoplay = !reducedMotion.matches;
