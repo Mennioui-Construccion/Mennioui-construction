@@ -36,13 +36,13 @@ quoteTrigger.addEventListener('click', (event) => {
 });
 
 const quoteForm = quoteDialog.querySelector('.quote-form');
-const quoteStatus = quoteForm.querySelector('.quote-status');
-const quoteSubmit = quoteForm.querySelector('button[type="submit"]');
-const quoteEmail = quoteForm.querySelector('.quote-email');
-const quoteRecipient = quoteEmail.href;
+const quoteRecipient = document.querySelector('.contact-link[href^="mailto:"]').pathname;
 
-quoteEmail.addEventListener('click', () => {
+quoteForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
   const fields = new FormData(quoteForm);
+  const subject = 'Solicitud de presupuesto';
   const body = [
     'Nombre: ' + fields.get('Nombre'),
     'Empresa: ' + (fields.get('Empresa') || '—'),
@@ -51,39 +51,50 @@ quoteEmail.addEventListener('click', () => {
     'Solicitud:',
     fields.get('Solicitud'),
   ].join('\r\n');
-  quoteEmail.href = quoteRecipient + '?subject=' +
-    encodeURIComponent('Solicitud de presupuesto') + '&body=' + encodeURIComponent(body);
+
+  if (event.submitter?.value === 'gmail') {
+    const compose = new URL('https://mail.google.com/mail/');
+    compose.search = new URLSearchParams({ view: 'cm', fs: '1', to: quoteRecipient, su: subject, body });
+    window.location.assign(compose.href);
+    return;
+  }
+
+  window.location.assign('mailto:' + quoteRecipient + '?subject=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
 });
 
-quoteForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  if (quoteSubmit.disabled) return;
+const heroVideo = document.querySelector('.hero-media video');
+const heroTools = document.querySelector('.hero-video-tools');
+const heroToggle = heroTools.querySelector('button');
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-  quoteSubmit.disabled = true;
-  quoteStatus.textContent = 'Enviando solicitud…';
+function pauseHeroVideo() {
+  heroVideo.classList.remove('is-playing');
+  heroToggle.textContent = 'Reproducir vídeo';
+}
 
+async function playHeroVideo() {
+  if (!heroVideo.getAttribute('src')) heroVideo.src = heroVideo.dataset.src;
   try {
-    const endpoint = new URL(quoteForm.action);
-    endpoint.pathname = '/ajax' + endpoint.pathname;
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(quoteForm))),
-      signal: controller.signal,
-    });
-    const result = await response.json();
-    const accepted = result.success === true || result.success === 'true';
-    if (!response.ok || !accepted || /activat|confirm/i.test(String(result.message))) {
-      throw new Error('Delivery not confirmed');
-    }
-    quoteStatus.textContent = 'Solicitud enviada.';
-    quoteForm.reset();
+    await heroVideo.play();
   } catch {
-    quoteStatus.textContent = 'No hemos podido confirmar el envío. Puedes usar «Enviar por correo» con los datos que ya has escrito.';
-  } finally {
-    clearTimeout(timeout);
-    quoteSubmit.disabled = false;
+    pauseHeroVideo();
   }
+}
+
+heroVideo.addEventListener('playing', () => {
+  heroVideo.classList.add('is-playing');
+  heroToggle.textContent = 'Pausar vídeo';
+});
+heroVideo.addEventListener('pause', pauseHeroVideo);
+heroVideo.addEventListener('error', pauseHeroVideo);
+heroToggle.addEventListener('click', () => {
+  if (heroVideo.paused) playHeroVideo();
+  else heroVideo.pause();
+});
+
+heroTools.hidden = false;
+const autoVideo = window.matchMedia('(min-width: 781px) and (prefers-reduced-motion: no-preference)');
+if (autoVideo.matches && !navigator.connection?.saveData) playHeroVideo();
+autoVideo.addEventListener('change', (event) => {
+  if (!event.matches) heroVideo.pause();
 });

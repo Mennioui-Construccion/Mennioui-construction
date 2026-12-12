@@ -6,7 +6,7 @@
   <meta name="description" content="Mennioui Construcción y Reformas. Construcción, reformas y acabados para empresas y particulares en Ferrol.">
   <meta name="theme-color" content="#25333c">
   <title>Mennioui Construcción y Reformas</title>
-  <link rel="stylesheet" href="estilos.css?v=6">
+  <link rel="stylesheet" href="estilos.css?v=7">
 </head>
 <body>
   <a class="skip" href="#inicio">Saltar al contenido</a>
@@ -27,7 +27,11 @@
   </header>
   <main id="inicio" tabindex="-1">
     <section class="hero" aria-labelledby="titulo">
-      <div class="container hero-grid">
+      <div class="hero-media" aria-hidden="true">
+        <img fetchpriority="high" src="assets/obra-01.jpg" alt="">
+        <video muted loop playsinline preload="none" data-src="assets/obra-16.mp4"></video>
+      </div>
+      <div class="container hero-content">
         <div>
           <p class="eyebrow">Construcción y reformas</p>
           <h1 id="titulo">De la estructura a los acabados</h1>
@@ -37,7 +41,10 @@
             <a class="button button-outline" href="#obras">Ver proyectos <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="hero-photo"><img fetchpriority="high" src="assets/obra-01.jpg" alt="Operario colocando teja en una cubierta con chaleco de alta visibilidad"></figure>
+      </div>
+      <div class="container hero-video-tools" hidden>
+        <button class="hero-video-toggle" type="button">Reproducir vídeo</button>
+        <span>Visualización generada con IA</span>
       </div>
     </section>
     <section id="equipo" class="section">
@@ -86,18 +93,6 @@
       </ul>
 </div>
 </section>
-    <section id="videos" aria-label="Visualizaciones de obra">
-      <div>
-        <details class="concept-videos">
-          <summary>Visualizaciones de obra generadas con IA</summary>
-          <div class="concept-grid">
-            <video aria-label="Visualización 1" controls playsinline preload="none" poster="assets/obra-15.jpg" src="assets/obra-16.mp4"></video>
-            <video aria-label="Visualización 2" controls playsinline preload="none" poster="assets/obra-17.jpg" src="assets/obra-18.mp4"></video>
-            <video aria-label="Visualización 3" controls playsinline preload="none" poster="assets/obra-19.jpg" src="assets/obra-20.mp4"></video>
-          </div>
-        </details>
-      </div>
-    </section>
     <section id="contacto" class="section">
       <div class="container contact-grid">
         <div>
@@ -124,20 +119,18 @@
       <h2 id="presupuesto-titulo">Solicitar presupuesto</h2>
       <form method="dialog"><button class="quote-close" type="submit" aria-label="Cerrar formulario">×</button></form>
     </div>
-    <form class="quote-form" action="https://formsubmit.co/emozine.00@gmail.com" method="post">
-      <input type="hidden" name="_subject" value="Nueva solicitud de presupuesto · Mennioui">
+    <form class="quote-form" method="dialog">
       <label>Nombre <input name="Nombre" autocomplete="name" required maxlength="120" autofocus></label>
       <label>Empresa <span>(opcional)</span><input name="Empresa" autocomplete="organization" maxlength="150"></label>
       <label>Correo electrónico <input type="email" name="email" autocomplete="email" required maxlength="254"></label>
       <label>¿Qué trabajo necesitas?<textarea name="Solicitud" rows="3" required maxlength="3000"></textarea></label>
-      <p class="quote-note">Usamos FormSubmit para recibir tu solicitud y responderte por correo.</p>
-      <div class="quote-actions">
-        <button class="button button-primary" type="submit">Enviar solicitud</button>
-        <a class="quote-email" href="mailto:emozine.00@gmail.com">Enviar por correo</a>
+      <p class="quote-note">Enviar por correo. Elige una opción y pulsa Enviar en tu aplicación.</p>
+      <div class="quote-actions" aria-label="Enviar por correo">
+        <button class="button button-primary" type="submit" value="mail">Abrir en Mail</button>
+        <button class="button quote-gmail" type="submit" value="gmail">Abrir en Gmail</button>
       </div>
-      <p class="quote-status" role="status"></p>
     </form>
   </dialog>
-  <script src="navegacion.js?v=3"></script>
+  <script src="navegacion.js?v=4"></script>
 </body>
 </html>
